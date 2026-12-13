@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shorts Studio · Klevideo</title><link rel="stylesheet" href="/shorts.css"></head>
+<body><header><a href="/">▶ Klevideo</a><span> / </span><strong>Shorts Studio</strong><span class="tag">9:16 · 24 FPS</span></header>
+<main>
+<section class="intro"><div><p class="eyebrow">KLEVIDEO / PRODUCTION</p><h1>Shorts Studio</h1><p>Твой сценарий. Отдельные дубли. Один вертикальный монтаж.</p></div>
+<div class="project"><label>Проект <select id="projects" aria-label="Выбрать проект"></select></label>
+<div class="row"><label>Название <input id="newName" maxlength="100" placeholder="Новый ролик"></label><button id="newProject">Создать</button></div>
+<small id="saveState"></small></div></section>
+<p id="message" role="status" aria-live="polite"></p>
+<div id="editor" hidden>
+<div class="workspace"><div>
+<section id="media" class="panel"><h2>1. Медиа</h2><p>Запись, фон, плашки, черновики и готовые дубли. Исходники не редактируются.</p><div class="row"><input id="upload" type="file" multiple accept="video/*,audio/*,image/png,image/jpeg,image/webp" aria-label="Импорт медиа"><button id="telegram">Импортировать плашку Telegram из Reels 03</button></div><div id="assets"></div></section>
+<section class="panel"><h2>2. Сцены и монтаж</h2><p>Сцены идут сверху вниз. MiniMax получает только описание конкретного кадра. Длительность, обрезка и звук в монтаже не меняют оригинал.</p><div class="row"><button id="addScene" class="primary">＋ Сцена</button></div><div id="scenes"></div></section>
+<section class="panel"><h2>3. Озвучка и музыка</h2><p>Генерируй независимо. Эффекты можно сгенерировать в MiniMax H3 или импортировать готовый WAV. Подключение к RTX 4090 нужно только для генерации.</p><div id="sound" class="duo"></div><h3>Аудиодорожки на таймлайне</h3><button id="addTrack">＋ Дорожка</button><div id="tracks"></div></section>
+</div><aside>
+<section class="panel preview"><h2>Предпросмотр</h2><div id="preview"><p>Выбери дубль в «Медиа» или собери ролик.</p></div></section>
+<section class="panel"><h2>4. Экспорт</h2><div id="exportControls"></div><div id="exports"></div></section>
+<section class="panel"><h2>Задания</h2><div id="jobs"></div></section>
+</aside></div></div></main><script src="/shorts.js" defer></script></body></html>

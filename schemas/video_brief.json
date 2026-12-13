@@ -1,0 +1,120 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "idea": {
+      "title": "Idea",
+      "type": "string"
+    },
+    "duration": {
+      "default": "auto",
+      "title": "Duration",
+      "type": "string"
+    },
+    "style": {
+      "default": "auto",
+      "title": "Style",
+      "type": "string"
+    },
+    "voice": {
+      "default": "auto",
+      "title": "Voice",
+      "type": "string"
+    },
+    "voice_hint": {
+      "default": "",
+      "title": "Voice Hint",
+      "type": "string"
+    },
+    "audience": {
+      "default": "auto",
+      "title": "Audience",
+      "type": "string"
+    },
+    "language": {
+      "default": "auto",
+      "title": "Language",
+      "type": "string"
+    },
+    "aspect": {
+      "default": "auto",
+      "title": "Aspect",
+      "type": "string"
+    },
+    "purpose": {
+      "default": "auto",
+      "title": "Purpose",
+      "type": "string"
+    },
+    "width": {
+      "default": 768,
+      "maximum": 3840,
+      "minimum": 256,
+      "multipleOf": 16,
+      "title": "Width",
+      "type": "integer"
+    },
+    "height": {
+      "default": 432,
+      "maximum": 2160,
+      "minimum": 256,
+      "multipleOf": 16,
+      "title": "Height",
+      "type": "integer"
+    },
+    "fps": {
+      "default": 24,
+      "maximum": 60,
+      "minimum": 1,
+      "title": "Fps",
+      "type": "integer"
+    },
+    "quality": {
+      "default": "fast4",
+      "enum": [
+        "fast4",
+        "high8"
+      ],
+      "title": "Quality",
+      "type": "string"
+    },
+    "seed": {
+      "default": 2462026,
+      "maximum": 4294967295,
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "imagegen_limit": {
+      "default": 3,
+      "maximum": 20,
+      "minimum": 0,
+      "title": "Imagegen Limit",
+      "type": "integer"
+    },
+    "cloud_qa_limit": {
+      "default": 0,
+      "maximum": 3,
+      "minimum": 0,
+      "title": "Cloud Qa Limit",
+      "type": "integer"
+    },
+    "references": {
+      "items": {
+        "type": "string"
+      },
+      "title": "References",
+      "type": "array"
+    },
+    "assembly": {
+      "const": "mago",
+      "default": "mago",
+      "title": "Assembly",
+      "type": "string"
+    }
+  },
+  "required": [
+    "idea"
+  ],
+  "title": "VideoBrief",
+  "type": "object"
+}

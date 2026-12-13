@@ -1,0 +1,55 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Klevideo Studio</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><a href="/" class="brand"><span class="mark">▶</span> Klevideo <small>STUDIO</small></a><span class="engine">ComfyUI</span></header>
+<main><section class="editor"><div class="intro"><h1>Новый ролик</h1><p>От брифа до готового MP4.</p></div>
+<form id="create"><label>Бриф <textarea name="idea" rows="5" placeholder="О чём ролик? Опишите сюжет и ключевые сцены." required maxlength="16000"></textarea></label>
+<div class="grid"><label>Длительность<input name="duration" value="30s" placeholder="30s или auto" required></label><label>Формат<select name="aspect"><option>16:9</option><option>9:16</option><option>1:1</option></select></label></div>
+<label>Разрешение MP4<select name="resolution"><option value="standard">Базовое</option><option value="720">720p</option><option value="1080">1080p</option></select><small id="resolution-preview"></small></label>
+<div class="grid"><label>Аудитория<input name="audience" list="audiences" placeholder="Авто или свой вариант"></label><label>Цель<input name="purpose" list="purposes" placeholder="Авто или свой вариант"></label></div>
+<div class="grid"><label>Визуальный стиль<input name="style" list="styles" placeholder="Авто или свой вариант"></label><label>Настроение<input name="mood" list="moods" placeholder="Авто или свой вариант"></label></div>
+<datalist id="audiences"><option>Широкая аудитория</option><option>Школьники</option><option>Студенты</option><option>Специалисты</option><option>Клиенты</option></datalist>
+<datalist id="purposes"><option>Объяснить тему</option><option>Представить продукт</option><option>Рассказать историю</option><option>Обучить</option></datalist>
+<datalist id="styles"><option>Документальный</option><option>Кинематографичный 3D</option><option>Научная визуализация</option><option>Реалистичная макросъёмка</option></datalist>
+<datalist id="moods"><option>Спокойное</option><option>Вдохновляющее</option><option>Динамичное</option><option>Загадочное</option><option>Торжественное</option></datalist>
+<label>Качество MiniMax H3<select name="quality"><option value="fast4">Быстрое · 4 шага</option><option value="high8">Больше шагов · 8 шагов</option></select><small>8 шагов занимают больше времени. Разрешение кадра остаётся прежним.</small></label>
+<div class="grid"><label>Голос Drama 3<select name="voice" id="voices"><option value="klenov">Klenov · русский</option><option value="auto">Авто</option></select></label><label>Подача диктора<input name="delivery" list="deliveries" placeholder="Авто или свой вариант"></label></div>
+<datalist id="deliveries"><option>Спокойно и ясно</option><option>Энергично</option><option>Доверительно</option><option>Сдержанно</option></datalist>
+<div class="voice-source"><label>Голосовой референс<input name="voice_reference" list="voice-files" placeholder="Выбрать файл или ввести имя"><datalist id="voice-files"></datalist></label><small>Папка на RTX 4090 <code id="voice-folder">ComfyUI/input</code></small><button type="button" id="reload-voices">Обновить список</button><small id="voice-message" role="status"></small></div>
+<label>Визуальные референсы <input id="uploads" type="file" accept="image/png,image/jpeg" multiple><small>До 4 файлов PNG или JPEG. Без файлов используется генерация.</small></label>
+<details><summary>Дополнительные настройки</summary><div class="grid"><label>Визуальная проверка<select name="qa_backend"><option value="qwen">Qwen · локально</option><option value="codex">Codex · подписка</option></select></label><label>Источник референсов<select name="reference_backend"><option value="qwen">Qwen · локально</option><option value="codex">ImageGen · подписка</option></select></label><label>Лимит Codex QA<input name="cloud_qa_limit" type="number" min="1" max="10" value="3" required></label><label>Лимит ImageGen<input name="imagegen_limit" type="number" min="0" max="25" value="0" required></label></div></details>
+<button class="primary" id="launch">Запустить ролик</button></form><p id="notice" role="status"></p>
+<details id="avatar"><summary>Аватар MiniMax H3 · эксперимент</summary>
+<form id="avatar-draft">
+<label>Описание кадра<textarea name="prompt" rows="4" required placeholder="Внешность, поза, мимика, фон и движение камеры"></textarea></label>
+<label>Портрет аватара<input name="portrait" type="file" accept="image/png,image/jpeg" required></label>
+<label>Дополнительные изображения<input name="references" type="file" accept="image/png,image/jpeg" multiple><small>Добавляйте PNG или JPEG за один или несколько выборов. Портрет передаётся первым.</small></label>
+<small id="avatar-reference-count" role="status">Дополнительные изображения: 0 из 8</small>
+<ul id="avatar-reference-list" hidden></ul>
+<label>Текст для Drama 3 · klenov_4<textarea name="speech" rows="3" placeholder="Реплика аватара"></textarea></label>
+<label>Готовая озвучка для синхронизации губ<input name="audio" type="file" accept="audio/wav,audio/flac,audio/mpeg,audio/mp4,audio/ogg"><small>После озвучки в Drama 3 подставьте аудио в MiniMax до рендера.</small></label>
+<div class="grid"><label>Длительность, с<input name="seconds" type="number" min="5" max="15" step="0.1" value="5" required></label><label>Размер кадра<select name="size"><option value="512x896">Вертикальный · 512 × 896</option><option value="896x512">Горизонтальный · 896 × 512</option><option value="704x704">Квадратный · 704 × 704</option><option value="1024x576">Горизонтальный · 1024 × 576</option><option value="576x1024">Вертикальный · 576 × 1024</option><option value="896x896">Квадратный · 896 × 896</option></select></label></div>
+<div class="grid"><label>Шаги MiniMax<select name="quality"><option value="fast4">4 шага</option><option value="high8">8 шагов</option></select></label><label>Размер референса<select name="ref_size"><option value="match">Адаптировать к кадру</option><option value="max">Максимальная детализация</option></select></label><label>Сид<input name="seed" type="number" min="0" max="4294967295" step="1" placeholder="Случайный"></label></div>
+<small>Укажите длительность по готовой озвучке. Для синхронизации губ загрузите аудиофайл Drama 3.</small>
+<button type="submit" class="primary" id="avatar-launch">Запустить аватар</button>
+<button type="submit" id="avatar-save">Скачать черновик</button>
+<button type="button" id="avatar-check">Проверить ComfyUI</button>
+<small id="avatar-status" role="status"></small>
+<a id="avatar-download" class="action" download="avatar.mp4" hidden>Скачать аватар MP4</a>
+</form>
+<details><summary>Аватарный ролик из нескольких сцен</summary>
+<p>Использует портрет, референсы и качество выше. Озвучивает реплики голосом klenov_4, ставит сцены в очередь и собирает MP4.</p>
+<form id="avatar-batch"><div id="avatar-scenes"></div>
+<button type="button" id="avatar-add-scene">Добавить сцену</button>
+<button type="submit" class="primary" id="avatar-batch-launch">Запустить весь ролик</button>
+<small id="avatar-batch-state" role="status"></small>
+<a id="avatar-batch-download" class="action" download="avatar-final.mp4" hidden>Скачать ролик MP4</a>
+</form></details></details></section>
+<section class="workspace"><div class="heading"><h2>Прогоны</h2><div><span id="connection" role="status">Подключение…</span> <button type="button" id="refresh-status">Обновить статус</button></div></div><div id="runs" aria-label="Список прогонов"></div><article id="run" hidden><div class="heading"><h2 id="run-title"></h2><span id="run-state"></span></div><progress id="progress" max="100" hidden></progress><p id="stage"></p><video id="video" controls playsinline preload="metadata" hidden></video><a id="download" class="action" download hidden>Скачать MP4</a><div id="warnings"></div><form id="resume" hidden><label id="limit-label">Лимит Codex QA<input name="cloud_qa_limit" type="number" max="10"></label><button class="action">Продолжить прогон</button></form><details><summary>Бриф прогона</summary><p id="run-idea"></p></details></article></section></main>
+<script>
+if (location.protocol === "file:") {
+  const message = document.createElement("p");
+  message.textContent = "Студия открыта как файл. Запустите start_web.cmd в папке production/local_video.";
+  document.querySelector("main").replaceWith(message);
+}
+</script>
+<script src="/app.js" defer></script></body></html>
+

@@ -1,0 +1,225 @@
+{
+  "$defs": {
+    "Reference": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "exact_text": {
+          "default": "",
+          "title": "Exact Text",
+          "type": "string"
+        },
+        "complex_geometry": {
+          "default": false,
+          "title": "Complex Geometry",
+          "type": "boolean"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path"
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "reason"
+      ],
+      "title": "Reference",
+      "type": "object"
+    },
+    "Shot": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "duration": {
+          "maximum": 15,
+          "minimum": 2,
+          "title": "Duration",
+          "type": "number"
+        },
+        "mode": {
+          "default": "t2v",
+          "enum": [
+            "t2v",
+            "i2v",
+            "ref2v"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "idea": {
+          "title": "Idea",
+          "type": "string"
+        },
+        "function": {
+          "title": "Function",
+          "type": "string"
+        },
+        "subject": {
+          "title": "Subject",
+          "type": "string"
+        },
+        "environment": {
+          "title": "Environment",
+          "type": "string"
+        },
+        "action_start": {
+          "title": "Action Start",
+          "type": "string"
+        },
+        "action_end": {
+          "title": "Action End",
+          "type": "string"
+        },
+        "camera": {
+          "title": "Camera",
+          "type": "string"
+        },
+        "light": {
+          "title": "Light",
+          "type": "string"
+        },
+        "reference_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reference Ids",
+          "type": "array"
+        },
+        "continuity": {
+          "title": "Continuity",
+          "type": "string"
+        },
+        "forbidden": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Forbidden",
+          "type": "array"
+        },
+        "narration": {
+          "title": "Narration",
+          "type": "string"
+        },
+        "pronunciation": {
+          "title": "Pronunciation",
+          "type": "string"
+        },
+        "delivery": {
+          "title": "Delivery",
+          "type": "string"
+        },
+        "sound_layers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sound Layers",
+          "type": "array"
+        },
+        "screen_text": {
+          "default": "",
+          "title": "Screen Text",
+          "type": "string"
+        },
+        "text_method": {
+          "default": "none",
+          "enum": [
+            "none",
+            "programmatic"
+          ],
+          "title": "Text Method",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "duration",
+        "idea",
+        "function",
+        "subject",
+        "environment",
+        "action_start",
+        "action_end",
+        "camera",
+        "light",
+        "continuity",
+        "forbidden",
+        "narration",
+        "pronunciation",
+        "delivery",
+        "sound_layers"
+      ],
+      "title": "Shot",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "shots": {
+      "items": {
+        "$ref": "#/$defs/Shot"
+      },
+      "minItems": 1,
+      "title": "Shots",
+      "type": "array"
+    },
+    "references": {
+      "items": {
+        "$ref": "#/$defs/Reference"
+      },
+      "title": "References",
+      "type": "array"
+    },
+    "color_rules": {
+      "title": "Color Rules",
+      "type": "string"
+    },
+    "scale_rules": {
+      "title": "Scale Rules",
+      "type": "string"
+    },
+    "transitions": {
+      "title": "Transitions",
+      "type": "string"
+    },
+    "facts": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Facts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "shots",
+    "color_rules",
+    "scale_rules",
+    "transitions",
+    "facts"
+  ],
+  "title": "Script",
+  "type": "object"
+}
